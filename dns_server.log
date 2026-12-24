@@ -1,0 +1,182 @@
+[2026-12-06 09:43:55] Server DNS pornit si asculta pe portul 53...
+[2026-12-06 09:45:27] Cerere #9266 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-06 09:45:27] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 9266]
+[2026-12-06 09:45:27] Primit raspuns extern pentru [ID: 9266] (135 bytes). Trimis inapoi la client.
+[2026-12-06 09:45:27] Actualizat cache: google.com -> 142.251.14.138 (expira la 1796568571)
+[2026-12-06 09:46:30] Server DNS pornit si asculta pe portul 53...
+[2026-12-06 09:46:37] Cerere #10616 de la 127.0.0.1 -> youtube.com (tip 1)
+[2026-12-06 09:46:37] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 10616]
+[2026-12-06 09:46:37] Primit raspuns extern pentru [ID: 10616] (104 bytes). Trimis inapoi la client.
+[2026-12-06 09:46:37] Actualizat cache: youtube.com -> 192.178.183.136 (expira la 1796568514)
+[2026-12-06 09:46:55] Cerere #7542 de la 127.0.0.1 -> facebook.com (tip 1)
+[2026-12-06 09:46:55] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 7542]
+[2026-12-06 09:46:55] Primit raspuns extern pentru [ID: 7542] (57 bytes). Trimis inapoi la client.
+[2026-12-06 09:46:55] Actualizat cache: facebook.com -> 185.60.218.35 (expira la 1796568475)
+[2026-12-06 09:47:18] Cerere #20207 de la 127.0.0.1 -> facebook.com (tip 1)
+[2026-12-06 09:47:18] Interceptat [ID: 20207]! Rezolvam LOCAL in IP: 185.60.218.35
+[2026-12-06 09:47:18] Raspuns LOCAL expediat catre client pentru [ID: 20207]
+[2026-12-06 09:47:32] Cerere #47911 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-06 09:47:32] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 47911]
+[2026-12-06 09:47:32] Primit raspuns extern pentru [ID: 47911] (51 bytes). Trimis inapoi la client.
+[2026-12-06 09:47:32] Actualizat cache: mta.ro -> 192.124.249.79 (expira la 1796584662)
+[2026-12-06 09:47:45] Cerere #42685 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-06 09:47:45] Interceptat [ID: 42685]! Rezolvam LOCAL in IP: 192.124.249.79
+[2026-12-06 09:47:45] Raspuns LOCAL expediat catre client pentru [ID: 42685]
+[2026-12-06 09:47:47] Cerere #13572 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-06 09:47:47] Interceptat [ID: 13572]! Rezolvam LOCAL in IP: 192.124.249.79
+[2026-12-06 09:47:47] Raspuns LOCAL expediat catre client pentru [ID: 13572]
+[2026-12-06 10:01:00] Server DNS pornit si asculta pe portul 53...
+[2026-12-06 10:01:17] Server DNS pornit si asculta pe portul 53...
+[2026-12-06 10:01:31] Cerere #54085 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-06 10:01:31] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 54085]
+[2026-12-06 10:01:31] Primit raspuns extern pentru [ID: 54085] (51 bytes). Trimis inapoi la client.
+[2026-12-06 10:01:31] Actualizat cache: mta.ro -> 192.124.249.79 (expira la 1796583882)
+[2026-12-06 10:02:31] Cerere #13487 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-06 10:02:31] Interceptat [ID: 13487]! Rezolvam LOCAL in IP: 192.124.249.79
+[2026-12-06 10:02:31] Raspuns LOCAL expediat catre client pentru [ID: 13487]
+[2026-12-06 10:04:30] Server DNS pornit si asculta pe portul 53...
+[2026-12-06 10:04:33] Cerere #52198 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-06 10:04:33] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 52198]
+[2026-12-06 10:04:33] Primit raspuns extern pentru [ID: 52198] (51 bytes). Trimis inapoi la client.
+[2026-12-06 10:04:33] Actualizat cache: mta.ro -> 192.124.249.79 (expira la 1796571101)
+[2026-12-06 10:06:12] Server DNS pornit si asculta pe portul 53...
+[2026-12-06 10:06:41] Server DNS pornit si asculta pe portul 53...
+[2026-12-06 10:06:45] Cerere #58976 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-06 10:06:45] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 58976]
+[2026-12-06 10:06:45] Primit raspuns extern pentru [ID: 58976] (51 bytes). Trimis inapoi la client.
+[2026-12-06 10:06:45] Actualizat cache: mta.ro -> 192.124.249.79 (expira la 1796571101)
+[2026-12-06 10:06:52] Cerere #6871 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-06 10:06:52] Interceptat [ID: 6871]! Rezolvam LOCAL in IP: 192.124.249.79
+[2026-12-06 10:06:52] Raspuns LOCAL expediat catre client pentru [ID: 6871]
+[2026-12-06 10:07:32] Cerere #51149 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-06 10:07:32] Interceptat [ID: 51149]! Rezolvam LOCAL in IP: 192.124.249.79
+[2026-12-06 10:07:32] Raspuns LOCAL expediat catre client pentru [ID: 51149]
+[2026-12-06 10:07:36] Cerere #17342 de la 127.0.0.1 -> localhost (tip 1)
+[2026-12-06 10:07:36] Interceptat [ID: 17342]! Rezolvam LOCAL in IP: 10.20.30.40
+[2026-12-06 10:07:36] Raspuns LOCAL expediat catre client pentru [ID: 17342]
+[2026-12-06 10:08:00] Cerere #11369 de la 127.0.0.1 -> localhost (tip 1)
+[2026-12-06 10:08:00] Interceptat [ID: 11369]! Rezolvam LOCAL in IP: 10.20.30.40
+[2026-12-06 10:08:00] Raspuns LOCAL expediat catre client pentru [ID: 11369]
+[2026-12-06 10:08:52] Cerere #37303 de la 127.0.0.1 -> expired.test (tip 1)
+[2026-12-06 10:08:52] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 37303]
+[2026-12-06 10:08:52] Primit raspuns extern pentru [ID: 37303] (116 bytes). Trimis inapoi la client.
+[2026-12-06 10:24:37] Server DNS pornit si asculta pe portul 53...
+[2026-12-06 10:24:42] Cerere #53380 de la 127.0.0.1 -> expired.test (tip 1)
+[2026-12-06 10:24:42] Nu este in fisier. Forward catre 8.8.8.0 pentru [ID: 53380]
+[2026-12-06 10:24:45] Timeout (3s) la 8.8.8.0 pentru expired.test -> trimit SERVFAIL
+[2026-12-06 10:25:25] Server DNS pornit si asculta pe portul 53...
+[2026-12-06 10:25:36] Cerere #45288 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-06 10:25:36] Interceptat [ID: 45288]! Rezolvam LOCAL in IP: 192.124.249.79
+[2026-12-06 10:25:36] Raspuns LOCAL expediat catre client pentru [ID: 45288]
+[2026-12-06 10:25:59] Cerere #36741 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-06 10:25:59] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 36741]
+[2026-12-06 10:25:59] Primit raspuns extern pentru [ID: 36741] (51 bytes). Trimis inapoi la client.
+[2026-12-06 10:25:59] Actualizat cache: mta.ro -> 192.124.249.79 (expira la 1796584662)
+[2026-12-06 10:40:20] Server DNS pornit si asculta pe portul 53...
+[2026-12-06 10:40:59] Cerere #46927 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-06 10:40:59] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 46927]
+[2026-12-06 10:40:59] Primit raspuns extern pentru [ID: 46927] (135 bytes). Trimis inapoi la client.
+[2026-12-06 10:40:59] Actualizat cache: google.com -> 192.178.183.138 (expira la 1796571915)
+[2026-12-06 10:41:38] Cerere #25990 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-06 10:41:38] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 25990]
+[2026-12-06 10:41:38] Primit raspuns extern pentru [ID: 25990] (135 bytes). Trimis inapoi la client.
+[2026-12-06 10:41:38] Actualizat cache: google.com -> 142.251.13.102 (expira la 1796571962)
+[2026-12-06 10:41:39] Cerere #63652 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-06 10:41:39] Interceptat [ID: 63652]! Rezolvam LOCAL in IP: 142.251.13.102
+[2026-12-06 10:41:39] Raspuns LOCAL expediat catre client pentru [ID: 63652]
+[2026-12-06 10:41:42] Cerere #8696 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-06 10:41:42] Interceptat [ID: 8696]! Rezolvam LOCAL in IP: 142.251.13.102
+[2026-12-06 10:41:42] Raspuns LOCAL expediat catre client pentru [ID: 8696]
+[2026-12-06 10:41:52] Cerere #50229 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-06 10:41:52] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 50229]
+[2026-12-06 10:41:52] Primit raspuns extern pentru [ID: 50229] (135 bytes). Trimis inapoi la client.
+[2026-12-06 10:41:52] Actualizat cache: google.com -> 142.251.127.113 (expira la 1796571784)
+[2026-12-06 10:41:57] Cerere #35069 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-06 10:41:57] Interceptat [ID: 35069]! Rezolvam LOCAL in IP: 142.251.127.113
+[2026-12-06 10:41:57] Raspuns LOCAL expediat catre client pentru [ID: 35069]
+[2026-12-06 10:41:58] Cerere #37586 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-06 10:41:58] Interceptat [ID: 37586]! Rezolvam LOCAL in IP: 142.251.127.113
+[2026-12-06 10:41:58] Raspuns LOCAL expediat catre client pentru [ID: 37586]
+[2026-12-07 03:01:57] Server DNS pornit si asculta pe portul 53...
+[2026-12-07 03:02:11] Cerere #10593 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-07 03:02:11] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 10593]
+[2026-12-07 03:02:11] Primit raspuns extern pentru [ID: 10593] (135 bytes). Trimis inapoi la client.
+[2026-12-07 03:02:11] Actualizat cache: google.com -> 142.251.110.101 (expira la 1796630807)
+[2026-12-07 03:02:57] Cerere #62721 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-07 03:02:57] Interceptat [ID: 62721]! Rezolvam LOCAL in IP: 142.251.110.101
+[2026-12-07 03:02:57] Raspuns LOCAL expediat catre client pentru [ID: 62721]
+[2026-12-07 03:07:37] Server DNS pornit si asculta pe portul 53...
+[2026-12-07 03:11:52] Cerere #41359 de la 10.181.169.208 -> mta.ro (tip 1)
+[2026-12-07 03:11:52] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 41359]
+[2026-12-07 03:11:52] Primit raspuns extern pentru [ID: 41359] (51 bytes). Trimis inapoi la client.
+[2026-12-07 03:11:52] Actualizat cache: mta.ro -> 192.124.249.79 (expira la 1796651261)
+[2026-12-07 03:12:01] Cerere #4975 de la 10.181.169.208 -> facebook.com (tip 1)
+[2026-12-07 03:12:01] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 4975]
+[2026-12-07 03:12:01] Primit raspuns extern pentru [ID: 4975] (57 bytes). Trimis inapoi la client.
+[2026-12-07 03:12:01] Actualizat cache: facebook.com -> 185.60.218.35 (expira la 1796631141)
+[2026-12-07 03:23:36] Server DNS pornit si asculta pe portul 53...
+[2026-12-07 03:23:48] Cerere #15670 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-07 03:23:48] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 15670]
+[2026-12-07 03:23:48] Primit raspuns extern pentru [ID: 15670] (51 bytes). Trimis inapoi la client.
+[2026-12-07 03:23:48] Actualizat cache: mta.ro -> 192.124.249.79 (expira la 1796640642)
+[2026-12-07 03:51:32] Server DNS pornit si asculta pe portul 53...
+[2026-12-07 03:51:48] Cerere #65234 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-07 03:51:48] Interceptat [ID: 65234]! Rezolvam LOCAL in IP: 192.124.249.79
+[2026-12-07 03:51:48] Raspuns LOCAL expediat catre client pentru [ID: 65234]
+[2026-12-07 03:51:53] Cerere #65234 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-07 03:51:53] Interceptat [ID: 65234]! Rezolvam LOCAL in IP: 192.124.249.79
+[2026-12-07 03:51:53] Raspuns LOCAL expediat catre client pentru [ID: 65234]
+[2026-12-07 03:51:54] Cerere #39973 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-07 03:51:54] Interceptat [ID: 39973]! Rezolvam LOCAL in IP: 192.124.249.79
+[2026-12-07 03:51:54] Raspuns LOCAL expediat catre client pentru [ID: 39973]
+[2026-12-07 03:51:58] Cerere #13302 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-07 03:51:58] Interceptat [ID: 13302]! Rezolvam LOCAL in IP: 192.124.249.79
+[2026-12-07 03:51:58] Raspuns LOCAL expediat catre client pentru [ID: 13302]
+[2026-12-07 04:09:05] Server DNS pornit si asculta pe portul 53...
+[2026-12-07 04:11:08] Server DNS pornit si asculta pe portul 53...
+[2026-12-07 04:14:27] Cerere #57653 de la 10.181.169.208 -> mta.ro (tip 1)
+[2026-12-07 04:14:27] Interceptat [ID: 57653]! Rezolvam LOCAL in IP: 192.124.249.79
+[2026-12-07 04:14:27] Raspuns LOCAL expediat catre client pentru [ID: 57653]
+[2026-12-07 04:15:00] Cerere #59529 de la 10.181.169.208 -> mta.ro (tip 1)
+[2026-12-07 04:15:00] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 59529]
+[2026-12-07 04:15:00] Primit raspuns extern pentru [ID: 59529] (51 bytes). Trimis inapoi la client.
+[2026-12-07 04:15:00] Actualizat cache: mta.ro -> 192.124.249.79 (expira la 1796654136)
+[2026-12-07 04:17:40] Server DNS pornit si asculta pe portul 53...
+[2026-12-07 04:17:42] Cerere #32208 de la 10.181.169.208 -> mta.ro (tip 1)
+[2026-12-07 04:17:42] Interceptat [ID: 32208]! Rezolvam LOCAL in IP: 192.124.249.79
+[2026-12-07 04:17:42] Raspuns LOCAL expediat catre client pentru [ID: 32208]
+[2026-12-07 04:17:58] Cerere #3578 de la 10.181.169.208 -> wiki.mta.ro (tip 1)
+[2026-12-07 04:17:58] Nu este in fisier. Forward catre 8.8.8.7 pentru [ID: 3578]
+[2026-12-07 04:18:01] Timeout (3s) la 8.8.8.7 pentru wiki.mta.ro -> trimit SERVFAIL
+[2026-12-07 04:25:49] Server DNS pornit si asculta pe portul 53...
+[2026-12-24 14:45:03] Server DNS pornit si asculta pe portul 53...
+[2026-12-24 14:45:11] Cerere #61956 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-24 14:45:11] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 61956]
+[2026-12-24 14:45:11] Primit raspuns extern pentru [ID: 61956] (135 bytes). Trimis inapoi la client.
+[2026-12-24 14:45:11] Actualizat cache: google.com -> 142.250.154.101 (expira la 1798116473)
+[2026-12-24 14:45:21] Cerere #39861 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-24 14:45:21] Interceptat [ID: 39861]! Rezolvam LOCAL in IP: 142.250.154.101
+[2026-12-24 14:45:21] Raspuns LOCAL expediat catre client pentru [ID: 39861]
+[2026-12-24 14:45:22] Cerere #17952 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-24 14:45:22] Interceptat [ID: 17952]! Rezolvam LOCAL in IP: 142.250.154.101
+[2026-12-24 14:45:22] Raspuns LOCAL expediat catre client pentru [ID: 17952]
+[2026-12-24 14:45:36] Cerere #50719 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-24 14:45:36] Nu este in fisier. Forward catre 8.8.8.8 pentru [ID: 50719]
+[2026-12-24 14:45:36] Primit raspuns extern pentru [ID: 50719] (135 bytes). Trimis inapoi la client.
+[2026-12-24 14:45:36] Actualizat cache: google.com -> 142.250.154.101 (expira la 1798116426)
+[2026-12-24 15:12:24] Server DNS pornit si asculta pe portul 53...
+[2026-12-24 15:12:55] Zona incarcata: 3 inregistrari A (dnsconfig.txt), 0 alias-uri CNAME (dnsalias.txt)
+[2026-12-24 15:12:55] Server DNS pornit si asculta pe portul 53...
+[2026-12-24 15:13:30] Zona incarcata: 3 inregistrari A (dnsconfig.txt), 1 alias-uri CNAME (dnsalias.txt)
+[2026-12-24 15:13:30] Server DNS pornit si asculta pe portul 53...
+[2026-12-24 15:13:38] Cerere #18188 de la 127.0.0.1 -> mta.ro (tip 1)
+[2026-12-24 15:13:38] Interceptat [ID: 18188]! Rezolvam LOCAL (static) in IP: 192.124.249.79 (TTL 1796654136)
+[2026-12-24 15:13:38] Raspuns LOCAL expediat catre client pentru [ID: 18188]
+[2026-12-24 15:13:44] Cerere #32173 de la 127.0.0.1 -> farmerama.ro (tip 1)
+[2026-12-24 15:13:44] Nu este in zona/cache. Forward catre 8.8.8.8 pentru [ID: 32173]
+[2026-12-24 15:13:44] Primit raspuns extern pentru [ID: 32173] (57 bytes). Trimis inapoi la client.
+[2026-12-24 15:13:44] Actualizat cache: farmerama.ro -> 47.254.178.70 (TTL 300, expira la 1798118324)
+[2026-12-24 15:13:57] Cerere #10555 de la 127.0.0.1 -> pinterest.com (tip 1)
+[2026-12-24 15:13:57] Nu este in zona/cache. Forward catre 8.8.8.8 pentru [ID: 10555]
+[2026-12-24 15:13:57] Primit raspuns extern pentru [ID: 10555] (106 bytes). Trimis inapoi la client.
+[2026-12-24 15:13:57] Actualizat cache: pinterest.com -> 151.101.0.84 (TTL 593, expira la 1798118630)
