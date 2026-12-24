@@ -1,4 +1,4 @@
 all: dns
 
 dns: dns.c
-	gcc dns.c -o dns
+	gcc -Wall -Wextra -O2 dns.c -o dns -lpthread

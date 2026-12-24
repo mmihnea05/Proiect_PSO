@@ -180,3 +180,40 @@
 [2026-12-24 15:13:57] Nu este in zona/cache. Forward catre 8.8.8.8 pentru [ID: 10555]
 [2026-12-24 15:13:57] Primit raspuns extern pentru [ID: 10555] (106 bytes). Trimis inapoi la client.
 [2026-12-24 15:13:57] Actualizat cache: pinterest.com -> 151.101.0.84 (TTL 593, expira la 1798118630)
+[2026-12-24 15:16:43] Zona incarcata: 3 inregistrari A (dnsconfig.txt), 1 alias-uri CNAME (dnsalias.txt)
+[2026-12-24 15:16:43] Server DNS pornit si asculta pe portul 53...
+[2026-12-24 15:16:53] Cerere #9016 de la 127.0.0.1 -> facebook.com (tip 1)
+[2026-12-24 15:16:53] Interceptat [ID: 9016]! Rezolvam LOCAL (static) in IP: 185.60.218.35 (TTL 1796631141)
+[2026-12-24 15:16:53] Raspuns LOCAL expediat catre client pentru [ID: 9016]
+[2026-12-24 15:25:53] Zona incarcata: 3 inregistrari A (dnsconfig.txt), 1 alias-uri CNAME (dnsalias.txt)
+[2026-12-24 15:25:53] Server DNS pornit si asculta pe portul 53...
+[2026-12-24 15:26:06] Cerere #18083 de la 127.0.0.1 -> example.com (tip 1)
+[2026-12-24 15:26:06] Nu este in zona/cache. Forward catre 8.8.8.8 pentru [ID: 18083]
+[2026-12-24 15:26:06] Primit raspuns extern pentru [ID: 18083] (72 bytes). Trimis inapoi la client.
+[2026-12-24 15:26:06] Actualizat cache: example.com -> 172.66.147.243 (TTL 278, expira la 1798119044)
+[2026-12-24 15:26:09] Cerere #43670 de la 127.0.0.1 -> example.com (tip 1)
+[2026-12-24 15:26:09] CACHE HIT [ID: 43670]! example.com -> 172.66.147.243 (TTL ramas 275)
+[2026-12-24 15:26:09] Raspuns CACHE expediat catre client pentru [ID: 43670]
+[2026-12-24 15:26:12] Cerere #23679 de la 127.0.0.1 -> example.com (tip 1)
+[2026-12-24 15:26:12] CACHE HIT [ID: 23679]! example.com -> 172.66.147.243 (TTL ramas 272)
+[2026-12-24 15:26:12] Raspuns CACHE expediat catre client pentru [ID: 23679]
+[2026-12-24 15:26:14] Cerere #42840 de la 127.0.0.1 -> example.com (tip 1)
+[2026-12-24 15:26:14] CACHE HIT [ID: 42840]! example.com -> 172.66.147.243 (TTL ramas 270)
+[2026-12-24 15:26:14] Raspuns CACHE expediat catre client pentru [ID: 42840]
+[2026-12-24 15:26:19] Cerere #53754 de la 127.0.0.1 -> farmerama.com (tip 1)
+[2026-12-24 15:26:19] Nu este in zona/cache. Forward catre 8.8.8.8 pentru [ID: 53754]
+[2026-12-24 15:26:19] Primit raspuns extern pentru [ID: 53754] (58 bytes). Trimis inapoi la client.
+[2026-12-24 15:26:19] Actualizat cache: farmerama.com -> 170.33.13.202 (TTL 300, expira la 1798119079)
+[2026-12-24 15:26:23] Cerere #25040 de la 127.0.0.1 -> google.com (tip 1)
+[2026-12-24 15:26:23] Interceptat [ID: 25040]! Rezolvam LOCAL (static) in IP: 142.250.154.101 (TTL 1798116426)
+[2026-12-24 15:26:23] Raspuns LOCAL expediat catre client pentru [ID: 25040]
+[2026-12-24 15:26:30] Cerere #63168 de la 127.0.0.1 -> pinterest.com (tip 1)
+[2026-12-24 15:26:30] CACHE EXPIRED pentru pinterest.com -> forward catre 8.8.8.8 [ID: 63168]
+[2026-12-24 15:26:30] Primit raspuns extern pentru [ID: 63168] (106 bytes). Trimis inapoi la client.
+[2026-12-24 15:26:30] Actualizat cache: pinterest.com -> 151.101.192.84 (TTL 173, expira la 1798118963)
+[2026-12-24 15:26:41] Cerere #47278 de la 127.0.0.1 -> apple.ro (tip 1)
+[2026-12-24 15:26:41] Nu este in zona/cache. Forward catre 8.8.8.8 pentru [ID: 47278]
+[2026-12-24 15:26:41] Primit raspuns extern pentru [ID: 47278] (53 bytes). Trimis inapoi la client.
+[2026-12-24 15:26:41] Actualizat cache: apple.ro -> 17.253.142.4 (TTL 3600, expira la 1798122401)
+[2026-12-24 15:27:18] Zona incarcata: 3 inregistrari A (dnsconfig.txt), 1 alias-uri CNAME (dnsalias.txt)
+[2026-12-24 15:27:18] Server DNS pornit si asculta pe portul 53...

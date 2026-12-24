@@ -8,6 +8,7 @@
 #include <sys/time.h>
 #include <time.h>
 #include <stdarg.h>
+#include <pthread.h>
 
 #define PORT 53
 #define BUF_SIZE 65536
@@ -28,6 +29,21 @@ struct DNS_HEADER {
     unsigned short add_count;  // nr inreg aditionale (2 bytes)
 };
 #pragma pack(pop)
+
+// datele trimise catre fiecare thread
+struct client_request {
+    unsigned char buffer[BUF_SIZE];
+    int len;
+    struct sockaddr_in client_addr;
+    socklen_t client_len;
+};
+
+static int g_sockfd = -1;
+static struct sockaddr_in g_forward_addr;
+
+static pthread_mutex_t g_log_mutex = PTHREAD_MUTEX_INITIALIZER;
+static pthread_mutex_t g_zone_mutex = PTHREAD_MUTEX_INITIALIZER;
+static pthread_mutex_t g_cache_mutex = PTHREAD_MUTEX_INITIALIZER;
 
 // transformam formatul DNS intr-un string normal
 void decode_domain_name(unsigned char* reader, char* output) {
@@ -70,16 +86,21 @@ int encode_domain_name(unsigned char *dst, size_t dst_cap, const char *domain) {
 }
 
 void write_log(const char *format, ...) {
-    va_list args;
+    pthread_mutex_lock(&g_log_mutex);
 
+    va_list args;
     time_t now = time(NULL);
+    struct tm tm_now;
+    localtime_r(&now, &tm_now);
+
     char time_str[20];
-    strftime(time_str, sizeof(time_str), "%Y-%m-%d %H:%M:%S", localtime(&now));
+    strftime(time_str, sizeof(time_str), "%Y-%m-%d %H:%M:%S", &tm_now);
 
     printf("[%s] ", time_str);
     va_start(args, format);
     vprintf(format, args);
     va_end(args);
+    fflush(stdout);
 
     FILE *f = fopen(LOG_FILE, "a");
     if (f != NULL) {
@@ -89,6 +110,8 @@ void write_log(const char *format, ...) {
         va_end(args);
         fclose(f);
     }
+
+    pthread_mutex_unlock(&g_log_mutex);
 }
 
 static int is_comment_or_empty(const char *line) {
@@ -101,8 +124,13 @@ static int is_comment_or_empty(const char *line) {
 
 // cautam domeniul in fisierul local static (inregistrari A)
 int get_ip_from_file(const char *domain, char *ip_buffer, unsigned int *ttl_out) {
+    pthread_mutex_lock(&g_zone_mutex);
+
     FILE *fp = fopen(CONFIG_FILE, "r");
-    if (!fp) return 0;
+    if (!fp) {
+        pthread_mutex_unlock(&g_zone_mutex);
+        return 0;
+    }
 
     char line[512];
     char wildcard_ip[INET_ADDRSTRLEN] = {0};
@@ -122,6 +150,7 @@ int get_ip_from_file(const char *domain, char *ip_buffer, unsigned int *ttl_out)
             strcpy(ip_buffer, file_ip);
             if (ttl_out) *ttl_out = ttl;
             fclose(fp);
+            pthread_mutex_unlock(&g_zone_mutex);
             return 1;
         }
 
@@ -134,6 +163,8 @@ int get_ip_from_file(const char *domain, char *ip_buffer, unsigned int *ttl_out)
     }
 
     fclose(fp);
+    pthread_mutex_unlock(&g_zone_mutex);
+
     if (has_wildcard) {
         strcpy(ip_buffer, wildcard_ip);
         if (ttl_out) *ttl_out = wildcard_ttl;
@@ -144,8 +175,13 @@ int get_ip_from_file(const char *domain, char *ip_buffer, unsigned int *ttl_out)
 
 // cautam domeniul in cache-ul local (respectand TTL-ul)
 int get_ip_from_cache(const char *domain, char *ip_buffer, unsigned int *ttl_remaining, int *expired_out) {
+    pthread_mutex_lock(&g_cache_mutex);
+
     FILE *fp = fopen(CACHE_FILE, "r");
-    if (!fp) return 0;
+    if (!fp) {
+        pthread_mutex_unlock(&g_cache_mutex);
+        return 0;
+    }
 
     char line[512];
     time_t now = time(NULL);
@@ -163,6 +199,7 @@ int get_ip_from_cache(const char *domain, char *ip_buffer, unsigned int *ttl_rem
                 strcpy(ip_buffer, file_ip);
                 if (ttl_remaining) *ttl_remaining = (unsigned int)(expires_at - now);
                 fclose(fp);
+                pthread_mutex_unlock(&g_cache_mutex);
                 return 1;
             }
             if (expired_out) *expired_out = 1;
@@ -170,13 +207,19 @@ int get_ip_from_cache(const char *domain, char *ip_buffer, unsigned int *ttl_rem
     }
 
     fclose(fp);
+    pthread_mutex_unlock(&g_cache_mutex);
     return 0;
 }
 
 // cautam aliasul CNAME in fisierul dedicat
 int get_cname_from_file(const char *domain, char *target_buffer) {
+    pthread_mutex_lock(&g_zone_mutex);
+
     FILE *fp = fopen(ALIAS_FILE, "r");
-    if (!fp) return 0;
+    if (!fp) {
+        pthread_mutex_unlock(&g_zone_mutex);
+        return 0;
+    }
 
     char line[512];
     while (fgets(line, sizeof(line), fp) != NULL) {
@@ -188,11 +231,13 @@ int get_cname_from_file(const char *domain, char *target_buffer) {
         if (fields == 2 && strcasecmp(domain, alias_domain) == 0) {
             strcpy(target_buffer, target_domain);
             fclose(fp);
+            pthread_mutex_unlock(&g_zone_mutex);
             return 1;
         }
     }
 
     fclose(fp);
+    pthread_mutex_unlock(&g_zone_mutex);
     return 0;
 }
 
@@ -280,6 +325,8 @@ int build_cname_response(unsigned char *buffer, int query_len, const char *targe
 
 // verific daca intrarea este valida sau o actualizez in cache
 static void upsert_cache_entry(const char *domain, const char *ip_str, long long expires_at) {
+    pthread_mutex_lock(&g_cache_mutex);
+
     FILE *fp = fopen(CACHE_FILE, "r");
     char tmp_path[256];
     snprintf(tmp_path, sizeof(tmp_path), "%s.tmp", CACHE_FILE);
@@ -287,6 +334,7 @@ static void upsert_cache_entry(const char *domain, const char *ip_str, long long
     FILE *tmp = fopen(tmp_path, "w");
     if (!tmp) {
         if (fp) fclose(fp);
+        pthread_mutex_unlock(&g_cache_mutex);
         return;
     }
 
@@ -318,6 +366,8 @@ static void upsert_cache_entry(const char *domain, const char *ip_str, long long
 
     fclose(tmp);
     rename(tmp_path, CACHE_FILE);
+
+    pthread_mutex_unlock(&g_cache_mutex);
 }
 
 // extrag si salvez in cache IP-ul de la DNS-ul extern
@@ -377,6 +427,8 @@ static void log_zone_stats(void) {
     int a_count = 0, cname_count = 0;
     char line[512], a[256], b[256];
 
+    pthread_mutex_lock(&g_zone_mutex);
+
     FILE *fp = fopen(CONFIG_FILE, "r");
     if (fp) {
         while (fgets(line, sizeof(line), fp) != NULL) {
@@ -393,16 +445,138 @@ static void log_zone_stats(void) {
         fclose(fp);
     }
 
+    pthread_mutex_unlock(&g_zone_mutex);
+
     write_log("Zona incarcata: %d inregistrari A (%s), %d alias-uri CNAME (%s)\n",
               a_count, CONFIG_FILE, cname_count, ALIAS_FILE);
 }
 
-int main() {
-    int sockfd;
-    struct sockaddr_in server_addr, client_addr, forward_addr;
-    unsigned char buffer[BUF_SIZE];
+// functia executata de fiecare thread pentru o cerere DNS
+void *handle_client(void *arg) {
+    struct client_request *req = (struct client_request *)arg;
+    unsigned char *buffer = req->buffer;
+    int client_bytes = req->len;
 
-    if ((sockfd = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)) < 0) {
+    char client_ip[INET_ADDRSTRLEN];
+    inet_ntop(AF_INET, &(req->client_addr.sin_addr), client_ip, INET_ADDRSTRLEN);
+
+    struct DNS_HEADER *dns = (struct DNS_HEADER *)buffer;
+    unsigned short req_id = ntohs(dns->id);
+
+    unsigned char *qname = buffer + sizeof(struct DNS_HEADER);
+    char domain_str[256];
+    decode_domain_name(qname, domain_str);
+
+    if (strstr(domain_str, ".arpa") != NULL) {
+        free(req);
+        return NULL;
+    }
+
+    unsigned char *qtype_ptr = qname;
+    unsigned char *end_ptr = buffer + client_bytes;
+    while (qtype_ptr < end_ptr && *qtype_ptr != 0) qtype_ptr += 1 + (*qtype_ptr);
+    if (qtype_ptr + 3 > end_ptr) {
+        free(req);
+        return NULL;
+    }
+    qtype_ptr += 1;
+    unsigned short qtype = ntohs(*(unsigned short*)qtype_ptr);
+    write_log("Cerere #%u de la %s -> %s (tip %u)\n", req_id, client_ip, domain_str, qtype);
+
+    char found_ip[INET_ADDRSTRLEN];
+    char found_target[256];
+    unsigned int ttl_val = 300;
+    int cache_expired = 0;
+
+    if (qtype == 1 && get_ip_from_file(domain_str, found_ip, &ttl_val)) {
+        write_log("Interceptat [ID: %d]! Rezolvam LOCAL (static) in IP: %s (TTL %u)\n",
+                  req_id, found_ip, ttl_val);
+
+        int response_len = build_local_response(buffer, client_bytes, found_ip, ttl_val);
+        if (response_len > 0) {
+            sendto(g_sockfd, buffer, response_len, 0,
+                   (struct sockaddr*)&req->client_addr, req->client_len);
+            write_log("Raspuns LOCAL expediat catre client pentru [ID: %d]\n", req_id);
+        }
+    } else if (qtype == 1 && get_ip_from_cache(domain_str, found_ip, &ttl_val, &cache_expired)) {
+        write_log("CACHE HIT [ID: %d]! %s -> %s (TTL ramas %u)\n", req_id, domain_str, found_ip, ttl_val);
+
+        int response_len = build_local_response(buffer, client_bytes, found_ip, ttl_val);
+        if (response_len > 0) {
+            sendto(g_sockfd, buffer, response_len, 0,
+                   (struct sockaddr*)&req->client_addr, req->client_len);
+            write_log("Raspuns CACHE expediat catre client pentru [ID: %d]\n", req_id);
+        }
+    } else if ((qtype == 1 || qtype == 5) && get_cname_from_file(domain_str, found_target)) {
+        write_log("Interceptat [ID: %d]! Alias CNAME: %s -> %s\n", req_id, domain_str, found_target);
+
+        int response_len = build_cname_response(buffer, client_bytes, found_target);
+        if (response_len > 0) {
+            sendto(g_sockfd, buffer, response_len, 0,
+                   (struct sockaddr*)&req->client_addr, req->client_len);
+            write_log("Raspuns CNAME expediat catre client pentru [ID: %d]\n", req_id);
+        }
+    } else {
+        if (cache_expired) {
+            write_log("CACHE EXPIRED pentru %s -> forward catre %s [ID: %d]\n",
+                      domain_str, EXTERNAL_DNS, req_id);
+        } else {
+            write_log("Nu este in zona/cache. Forward catre %s pentru [ID: %d]\n", EXTERNAL_DNS, req_id);
+        }
+
+        int ext_sock;
+        if ((ext_sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)) < 0) {
+            write_log("Eroare creare socket extern pentru [ID: %d]\n", req_id);
+            free(req);
+            return NULL;
+        }
+
+        struct timeval tv;
+        tv.tv_sec = 3; tv.tv_usec = 0;
+        setsockopt(ext_sock, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+
+        sendto(ext_sock, buffer, client_bytes, 0,
+               (struct sockaddr*)&g_forward_addr, sizeof(g_forward_addr));
+
+        struct sockaddr_in reply_addr;
+        socklen_t reply_len = sizeof(reply_addr);
+        int forward_bytes = recvfrom(ext_sock, buffer, BUF_SIZE, 0,
+                                     (struct sockaddr*)&reply_addr, &reply_len);
+
+        if (forward_bytes > 0) {
+            write_log("Primit raspuns extern pentru [ID: %d] (%d bytes). Trimis inapoi la client.\n",
+                      req_id, forward_bytes);
+
+            sendto(g_sockfd, buffer, forward_bytes, 0,
+                   (struct sockaddr*)&req->client_addr, req->client_len);
+
+            if (qtype == 1) {
+                extract_and_cache_ip(buffer, forward_bytes, domain_str);
+            }
+        } else {
+            write_log("Timeout (3s) la %s pentru %s -> trimit SERVFAIL\n", EXTERNAL_DNS, domain_str);
+            int q_end = get_question_end_offset(buffer, client_bytes);
+            if (q_end > 0) {
+                struct DNS_HEADER *resp_dns = (struct DNS_HEADER *)buffer;
+                resp_dns->flags = htons(0x8182);
+                resp_dns->ans_count = htons(0);
+                resp_dns->auth_count = htons(0);
+                resp_dns->add_count = htons(0);
+                sendto(g_sockfd, buffer, q_end, 0,
+                       (struct sockaddr*)&req->client_addr, req->client_len);
+            }
+        }
+        close(ext_sock);
+    }
+
+    free(req);
+    return NULL;
+}
+
+int main() {
+    struct sockaddr_in server_addr;
+
+    if ((g_sockfd = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)) < 0) {
         perror("Eroare la crearea socket-ului");
         exit(EXIT_FAILURE);
     }
@@ -412,127 +586,41 @@ int main() {
     server_addr.sin_addr.s_addr = INADDR_ANY;
     server_addr.sin_port = htons(PORT);
 
-    if (bind(sockfd, (struct sockaddr*)&server_addr, sizeof(server_addr)) < 0) {
+    if (bind(g_sockfd, (struct sockaddr*)&server_addr, sizeof(server_addr)) < 0) {
         perror("Eroare la bind. Ai rulat cu sudo?");
         exit(EXIT_FAILURE);
     }
 
-    memset(&forward_addr, 0, sizeof(forward_addr));
-    forward_addr.sin_family = AF_INET;
-    forward_addr.sin_port = htons(PORT);
-    inet_pton(AF_INET, EXTERNAL_DNS, &forward_addr.sin_addr);
+    memset(&g_forward_addr, 0, sizeof(g_forward_addr));
+    g_forward_addr.sin_family = AF_INET;
+    g_forward_addr.sin_port = htons(PORT);
+    inet_pton(AF_INET, EXTERNAL_DNS, &g_forward_addr.sin_addr);
 
     log_zone_stats();
     write_log("Server DNS pornit si asculta pe portul %d...\n", PORT);
 
     while (1) {
-        socklen_t client_len = sizeof(client_addr);
-        int client_bytes = recvfrom(sockfd, buffer, BUF_SIZE, 0,
-                                    (struct sockaddr*)&client_addr, &client_len);
+        struct client_request *req = malloc(sizeof(struct client_request));
+        if (!req) continue;
 
-        if (client_bytes < 0) continue;
+        req->client_len = sizeof(req->client_addr);
+        req->len = recvfrom(g_sockfd, req->buffer, BUF_SIZE, 0,
+                            (struct sockaddr*)&req->client_addr, &req->client_len);
 
-        char client_ip[INET_ADDRSTRLEN];
-        inet_ntop(AF_INET, &(client_addr.sin_addr), client_ip, INET_ADDRSTRLEN);
-
-        struct DNS_HEADER *dns = (struct DNS_HEADER*)buffer;
-        unsigned short req_id = ntohs(dns->id);
-
-        unsigned char *qname = buffer + sizeof(struct DNS_HEADER);
-        char domain_str[256];
-        decode_domain_name(qname, domain_str);
-
-        if (strstr(domain_str, ".arpa") != NULL) continue;
-
-        unsigned char *qtype_ptr = qname;
-        unsigned char *end_ptr = buffer + client_bytes;
-        while (qtype_ptr < end_ptr && *qtype_ptr != 0) qtype_ptr += 1 + (*qtype_ptr);
-        if (qtype_ptr + 3 > end_ptr) continue;
-        qtype_ptr += 1;
-        unsigned short qtype = ntohs(*(unsigned short*)qtype_ptr);
-        write_log("Cerere #%u de la %s -> %s (tip %u)\n", req_id, client_ip, domain_str, qtype);
-
-        char found_ip[INET_ADDRSTRLEN];
-        char found_target[256];
-        unsigned int ttl_val = 300;
-        int cache_expired = 0;
-
-        if (qtype == 1 && get_ip_from_file(domain_str, found_ip, &ttl_val)) {
-            write_log("Interceptat [ID: %d]! Rezolvam LOCAL (static) in IP: %s (TTL %u)\n",
-                      req_id, found_ip, ttl_val);
-
-            int response_len = build_local_response(buffer, client_bytes, found_ip, ttl_val);
-            if (response_len > 0) {
-                sendto(sockfd, buffer, response_len, 0, (struct sockaddr*)&client_addr, client_len);
-                write_log("Raspuns LOCAL expediat catre client pentru [ID: %d]\n", req_id);
-            }
-        } else if (qtype == 1 && get_ip_from_cache(domain_str, found_ip, &ttl_val, &cache_expired)) {
-            write_log("CACHE HIT [ID: %d]! %s -> %s (TTL ramas %u)\n", req_id, domain_str, found_ip, ttl_val);
-
-            int response_len = build_local_response(buffer, client_bytes, found_ip, ttl_val);
-            if (response_len > 0) {
-                sendto(sockfd, buffer, response_len, 0, (struct sockaddr*)&client_addr, client_len);
-                write_log("Raspuns CACHE expediat catre client pentru [ID: %d]\n", req_id);
-            }
-        } else if ((qtype == 1 || qtype == 5) && get_cname_from_file(domain_str, found_target)) {
-            write_log("Interceptat [ID: %d]! Alias CNAME: %s -> %s\n", req_id, domain_str, found_target);
-
-            int response_len = build_cname_response(buffer, client_bytes, found_target);
-            if (response_len > 0) {
-                sendto(sockfd, buffer, response_len, 0, (struct sockaddr*)&client_addr, client_len);
-                write_log("Raspuns CNAME expediat catre client pentru [ID: %d]\n", req_id);
-            }
-        } else {
-            if (cache_expired) {
-                write_log("CACHE EXPIRED pentru %s -> forward catre %s [ID: %d]\n",
-                          domain_str, EXTERNAL_DNS, req_id);
-            } else {
-                write_log("Nu este in zona/cache. Forward catre %s pentru [ID: %d]\n", EXTERNAL_DNS, req_id);
-            }
-
-            int ext_sock;
-            if ((ext_sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP)) < 0) {
-                write_log("Eroare creare socket extern pentru [ID: %d]\n", req_id);
-                continue;
-            }
-
-            struct timeval tv;
-            tv.tv_sec = 3; tv.tv_usec = 0;
-            setsockopt(ext_sock, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
-
-            sendto(ext_sock, buffer, client_bytes, 0,
-                   (struct sockaddr*)&forward_addr, sizeof(forward_addr));
-
-            struct sockaddr_in reply_addr;
-            socklen_t reply_len = sizeof(reply_addr);
-            int forward_bytes = recvfrom(ext_sock, buffer, BUF_SIZE, 0,
-                                         (struct sockaddr*)&reply_addr, &reply_len);
-
-            if (forward_bytes > 0) {
-                write_log("Primit raspuns extern pentru [ID: %d] (%d bytes). Trimis inapoi la client.\n", req_id, forward_bytes);
-
-                sendto(sockfd, buffer, forward_bytes, 0,
-                       (struct sockaddr*)&client_addr, client_len);
-
-                if (qtype == 1) {
-                    extract_and_cache_ip(buffer, forward_bytes, domain_str);
-                }
-            } else {
-                write_log("Timeout (3s) la %s pentru %s -> trimit SERVFAIL\n", EXTERNAL_DNS, domain_str);
-                int q_end = get_question_end_offset(buffer, client_bytes);
-                if (q_end > 0) {
-                    struct DNS_HEADER *resp_dns = (struct DNS_HEADER *)buffer;
-                    resp_dns->flags = htons(0x8182);
-                    resp_dns->ans_count = htons(0);
-                    resp_dns->auth_count = htons(0);
-                    resp_dns->add_count = htons(0);
-                    sendto(sockfd, buffer, q_end, 0, (struct sockaddr*)&client_addr, client_len);
-                }
-            }
-            close(ext_sock);
+        if (req->len < 0) {
+            free(req);
+            continue;
         }
+
+        pthread_t tid;
+        if (pthread_create(&tid, NULL, handle_client, req) != 0) {
+            write_log("Eroare la crearea thread-ului\n");
+            free(req);
+            continue;
+        }
+        pthread_detach(tid);
     }
 
-    close(sockfd);
+    close(g_sockfd);
     return 0;
 }
